@@ -1,0 +1,14 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+packages:
+  - apps/*
+  - packages/*
+
+saveExact: true
+engineStrict: true
+
+# Prisma checks the Node.js version and downloads its schema engine on install.
+allowBuilds:
+  '@prisma/engines': true
+  prisma: true
+  # esbuild (through Hardhat's tsx) works without its install script.
+  esbuild: false

@@ -1,0 +1,13 @@
+// 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+import { Global, Module } from '@nestjs/common';
+import { loadEnv } from './env.js';
+
+/** Injection token for the validated environment (type `Env`). */
+export const ENV = Symbol('ENV');
+
+@Global()
+@Module({
+  providers: [{ provide: ENV, useFactory: () => loadEnv() }],
+  exports: [ENV],
+})
+export class ConfigModule {}

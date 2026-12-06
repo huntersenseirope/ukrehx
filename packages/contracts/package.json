@@ -1,0 +1,53 @@
+{
+  "name": "@stakeflow/contracts",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./deployments/*": "./deployments/*"
+  },
+  "scripts": {
+    "compile": "hardhat build",
+    "build": "hardhat build && node scripts/export-abis.ts && tsc -p tsconfig.build.json",
+    "clean:build": "hardhat clean && rm -rf dist src/generated",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "hardhat test solidity",
+    "test:unit": "hardhat test solidity test/StakeFlowStaking.unit.t.sol test/MockERC20.t.sol",
+    "test:revert": "hardhat test solidity test/StakeFlowStaking.revert.t.sol",
+    "test:fuzz": "hardhat test solidity test/StakeFlowStaking.fuzz.t.sol",
+    "test:invariant": "hardhat test solidity test/StakeFlowStaking.invariant.t.sol",
+    "node:local": "hardhat node",
+    "deploy:local": "hardhat ignition deploy ignition/modules/StakeFlow.ts --network localhost --reset --parameters ignition/parameters/local.json && hardhat run scripts/record-deployment.ts --network localhost",
+    "preflight:local": "hardhat run scripts/preflight.ts --network localhost",
+    "preflight:sepolia": "hardhat run scripts/preflight.ts --network sepolia",
+    "deploy:sepolia": "hardhat run scripts/preflight.ts --network sepolia && hardhat ignition deploy ignition/modules/StakeFlow.ts --network sepolia --parameters ignition/parameters/sepolia.json && hardhat run scripts/record-deployment.ts --network sepolia",
+    "verify:sepolia": "hardhat ignition verify chain-11155111 --network sepolia",
+    "fund:local": "hardhat build && node scripts/export-abis.ts && hardhat run scripts/fund-rewards.ts --network localhost",
+    "fund:sepolia": "hardhat build && node scripts/export-abis.ts && hardhat run scripts/fund-rewards.ts --network sepolia"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ignition": "3.1.11",
+    "@nomicfoundation/hardhat-ignition-viem": "3.1.6",
+    "@nomicfoundation/hardhat-keystore": "3.1.3",
+    "@nomicfoundation/hardhat-network-helpers": "3.0.12",
+    "@nomicfoundation/hardhat-node-test-runner": "3.1.3",
+    "@nomicfoundation/hardhat-toolbox-viem": "5.0.7",
+    "@nomicfoundation/hardhat-verify": "3.1.6",
+    "@nomicfoundation/hardhat-viem": "3.1.1",
+    "@nomicfoundation/hardhat-viem-assertions": "3.1.6",
+    "@nomicfoundation/ignition-core": "3.1.13",
+    "@openzeppelin/contracts": "5.6.1",
+    "@stakeflow/config": "workspace:*",
+    "@types/node": "24.19.4",
+    "eslint": "10.16.0",
+    "forge-std": "github:foundry-rs/forge-std#v1.17.0",
+    "hardhat": "3.25.0",
+    "typescript": "6.0.3",
+    "viem": "2.58.10"
+  }
+}

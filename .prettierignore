@@ -1,0 +1,11 @@
+docs/
+pnpm-lock.yaml
+**/dist/
+**/.next/
+**/.turbo/
+**/next-env.d.ts
+**/src/generated/
+**/artifacts/
+**/cache/
+**/ignition/deployments/
+**/deployments/*.json

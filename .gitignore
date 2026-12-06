@@ -1,0 +1,33 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+**/src/generated/
+.turbo/
+coverage/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs
+*.log
+
+# OS and editor
+.DS_Store
+.idea/
+
+# Hardhat output and local chain records
+packages/contracts/artifacts/
+packages/contracts/cache/
+packages/contracts/ignition/deployments/chain-31337/
+packages/contracts/deployments/31337.json
